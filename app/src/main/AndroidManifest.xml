@@ -1,8 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application
-        android:icon="@drawable/akaza"
+<manifest 
+    xmlns:android="http://schemas.android.com/apk/res/android"> 
+    <queries> <application
+        <package 
+        android:name="com.dts.freefireth"/> 
+        android:icon="@drawable/akaza" 
         android:label="PROXY DMA V1"
-   android:theme="@android:style/Theme.Material.NoActionBar"    
+    </queries>   android:theme="@android:style/Theme.Material.NoActionBar"    
  android:usesCleartextTraffic="false">
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
