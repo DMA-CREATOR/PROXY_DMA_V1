@@ -1,18 +1,19 @@
-<manifest 
-    xmlns:android="http://schemas.android.com/apk/res/android"> 
-    <queries> <application
-        <package 
-        android:name="com.dts.freefireth"/> 
-        android:icon="@drawable/akaza" 
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="com.dts.freefireth"/>
+    </queries>
+    <application
+        android:icon="@drawable/akaza"
         android:label="PROXY DMA V1"
-    </queries>   android:theme="@android:style/Theme.Material.NoActionBar"    
- android:usesCleartextTraffic="false">
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:usesCleartextTraffic="false">
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
             android:exported="true"
             android:multiprocess="false"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
         <activity
             android:name=".MainActivity"
             android:exported="true">
