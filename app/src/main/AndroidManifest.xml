@@ -3,6 +3,12 @@
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:label="PROXY DMA V1"
         android:usesCleartextTraffic="false">
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

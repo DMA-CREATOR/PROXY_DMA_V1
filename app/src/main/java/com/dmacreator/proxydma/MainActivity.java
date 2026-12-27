@@ -5,8 +5,22 @@ import android.os.Bundle;
 import android.graphics.Color;
 import android.view.Gravity;
 import android.widget.*;
+import android.content.pm.PackageManager;
+import rikka.shizuku.Shizuku;
 
 public class MainActivity extends Activity {
+
+    private TextView status;
+    private static final int REQUEST_CODE = 1001;
+
+    private final Shizuku.OnRequestPermissionResultListener permissionListener =
+        (requestCode, grantResult) -> {
+            if (requestCode == REQUEST_CODE) {
+                status.setText(grantResult == PackageManager.PERMISSION_GRANTED
+                    ? "SHIZUKU AUTORIZADO"
+                    : "PERMISO DENEGADO");
+            }
+        };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -16,41 +30,58 @@ public class MainActivity extends Activity {
         layout.setOrientation(1);
         layout.setGravity(Gravity.CENTER);
         layout.setPadding(30, 30, 30, 30);
-        layout.setBackgroundColor(Color.rgb(12,12,12));
+        layout.setBackgroundColor(Color.rgb(12, 12, 22));
 
         TextView title = new TextView(this);
         title.setText("PROXY DMA V1");
-        title.setTextColor(Color.RED);
+        title.setTextColor(Color.CYAN);
         title.setTextSize(30);
         title.setGravity(Gravity.CENTER);
 
-        TextView subtitle = new TextView(this);
-        subtitle.setText("PANEL DE CONFIGURACION");
-        subtitle.setTextColor(Color.WHITE);
-        subtitle.setTextSize(16);
+        status = new TextView(this);
+        status.setTextColor(Color.WHITE);
+        status.setTextSize(17);
+        status.setText("COMPROBANDO SHIZUKU...");
 
-        Button config = new Button(this);
-        config.setText("CONFIGURACION PROXY");
+        Button connect = new Button(this);
+        connect.setText("CONECTAR SHIZUKU");
 
         Button diagnostic = new Button(this);
-        diagnostic.setText("DIAGNOSTICO DE CONEXION");
+        diagnostic.setText("DIAGNOSTICO");
 
-        TextView status = new TextView(this);
-        status.setTextColor(Color.GREEN);
-        status.setText("Aplicacion iniciada correctamente");
+        connect.setOnClickListener(v -> {
+            if (!Shizuku.pingBinder()) {
+                status.setText("ABRE SHIZUKU Y ACTIVA EL SERVICIO");
+            } else if (Shizuku.checkSelfPermission()
+                    == PackageManager.PERMISSION_GRANTED) {
+                status.setText("SHIZUKU AUTORIZADO");
+            } else {
+                Shizuku.requestPermission(REQUEST_CODE);
+            }
+        });
 
-        config.setOnClickListener(v ->
-            status.setText("Configura tu conexion proxy"));
-
-        diagnostic.setOnClickListener(v ->
-            status.setText("Diagnostico preparado"));
+        diagnostic.setOnClickListener(v -> {
+            status.setText(Shizuku.pingBinder()
+                ? "BINDER SHIZUKU CONECTADO"
+                : "SHIZUKU NO ESTA CONECTADO");
+        });
 
         layout.addView(title);
-        layout.addView(subtitle);
-        layout.addView(config);
-        layout.addView(diagnostic);
         layout.addView(status);
+        layout.addView(connect);
+        layout.addView(diagnostic);
 
         setContentView(layout);
+
+        Shizuku.addRequestPermissionResultListener(permissionListener);
+
+        Shizuku.addBinderReceivedListenerSticky(() ->
+            status.setText("SHIZUKU CONECTADO"));
+    }
+
+    @Override
+    protected void onDestroy() {
+        Shizuku.removeRequestPermissionResultListener(permissionListener);
+        super.onDestroy();
     }
 }
